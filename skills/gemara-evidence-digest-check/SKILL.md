@@ -11,7 +11,7 @@ Evidence about an artifact only supports a Gemara assessment if it covers the ex
 
 | Tool / Resource | Purpose |
 |----------------|---------|
-| `uvx agent-evidence-admission==0.1.0 digest-check <document> <artifact>` | Recompute the artifact's digest and compare it with the digest the document names for its own subject |
+| `uvx agent-evidence-admission==0.3.0 digest-check <document> <artifact>` | Recompute the artifact's digest and compare it with the digest the document names for its own subject |
 | `gemara://lexicon` | Term definitions for the Gemara security model |
 
 `<document>` and `<artifact>` are local paths or https URLs. The document can be a CycloneDX SBOM (JSON or XML; the `metadata.component` hashes are read), a TEA artifact (the `checksums` of its formats), or an in-toto statement, bare or in a DSSE envelope (its `subject` digests). Digests listed for dependencies or materials do not count.
@@ -22,7 +22,7 @@ Evidence about an artifact only supports a Gemara assessment if it covers the ex
 2. Run the check:
 
    ```bash
-   uvx agent-evidence-admission==0.1.0 digest-check sbom.cdx.json component-1.2.3.tar.gz
+   uvx agent-evidence-admission==0.3.0 digest-check sbom.cdx.json component-1.2.3.tar.gz
    ```
 
 3. Read the result:
