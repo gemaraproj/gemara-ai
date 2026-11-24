@@ -11,7 +11,7 @@ Evidence about an artifact only supports a Gemara assessment if it covers the ex
 
 | Tool / Resource | Purpose |
 |----------------|---------|
-| `uvx agent-evidence-admission==0.3.0 digest-check <document> <artifact>` | Recompute the artifact's digest and compare it with the digest the document names for its own subject |
+| `python3 scripts/digest_check.py <document> <artifact>` | Recompute the artifact's digest and compare it with the digest the document names for its own subject. Run it from this skill's directory. It uses only the Python standard library. |
 | `gemara://lexicon` | Term definitions for the Gemara security model |
 
 `<document>` and `<artifact>` are local paths or https URLs. The document can be a CycloneDX SBOM (JSON or XML; the `metadata.component` hashes are read), a TEA artifact (the `checksums` of its formats), or an in-toto statement, bare or in a DSSE envelope (its `subject` digests). Digests listed for dependencies or materials do not count.
@@ -22,14 +22,14 @@ Evidence about an artifact only supports a Gemara assessment if it covers the ex
 2. Run the check:
 
    ```bash
-   uvx agent-evidence-admission==0.3.0 digest-check sbom.cdx.json component-1.2.3.tar.gz
+   python3 scripts/digest_check.py sbom.cdx.json component-1.2.3.tar.gz
    ```
 
 3. Read the result:
 
    | Exit | Output | Meaning for the assessment |
    |------|--------|----------------------------|
-   | 0 | `PASS ... has sha256:...` | The evidence covers these bytes. Record the digest with the evidence reference. |
+   | 0 | `PASS the artifact has sha256:...` | The evidence covers these bytes. Record the digest with the evidence reference. |
    | 1 | `FAIL digest-mismatch` | The evidence describes different bytes. Do not use it for this artifact. |
    | 1 | `FAIL no-digest-named` | The evidence names no digest for its subject, so it cannot be tied to these bytes. Treat it as unverified. |
    | 2 | `ERROR could not read` | The check did not run. Report that; never record it as a pass or a fail. |
@@ -40,3 +40,4 @@ Evidence about an artifact only supports a Gemara assessment if it covers the ex
 
 - The check does not verify signatures or the truth of the document's claims. It establishes only that the evidence and the artifact refer to the same bytes.
 - Plain http URLs are refused; fetch evidence over https.
+- The script's tests run with `python3 -m unittest test_digest_check` from `scripts/`.
