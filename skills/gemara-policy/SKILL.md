@@ -231,9 +231,8 @@ Execution steps:
       - `constraints` — optional prescriptive requirements
 
    c. **Policy imports** (`imports.policies`): For each referenced policy, specify:
-      - `reference-id` — the policy's identifier
-      - `url` — the policy's URL
-      - Other `#ArtifactMapping` fields as needed
+      - `reference-id` — the policy's identifier; its URL belongs in the matching `mapping-references` entry
+      - `remarks` — optional notes about the import
 
    ```yaml
    imports:
@@ -261,7 +260,7 @@ Execution steps:
              text: {prescriptive requirement}
      policies:
        - reference-id: {policy id}
-         url: {policy URL}
+         remarks: {optional}
    ```
 
    **Checkpoint:** Call `validate_gemara_artifact` with the artifact YAML assembled so far (definition: `#Policy`) to catch errors early. If validation fails, diagnose and fix before proceeding.
@@ -294,12 +293,12 @@ Execution steps:
 
    a. **Mitigated risks**: For each risk the policy mitigates:
       - `id` — unique identifier for this mitigated risk entry (pattern `{ID_PREFIX}.MR##`)
-      - `risk` — an `#EntryMapping` with `reference-id` (the Risk Catalog id) and `reference-id` (the specific risk id)
+      - `risk` — an `#EntryMapping` with `reference-id` (the Risk Catalog id) and `entry-id` (the specific risk id)
 
    b. **Accepted risks**: For each risk the organization accepts:
       - `id` — unique identifier for this accepted risk entry (pattern `{ID_PREFIX}.AR##`)
       - `target-id` — optional link to a mitigated risk entry (when acceptance covers residual risk)
-      - `risk` — an `#EntryMapping` with `reference-id` and `reference-id`
+      - `risk` — an `#EntryMapping` with `reference-id` and `entry-id`
       - `scope` — optional scope where the acceptance applies
       - `justification` — explanation of why the risk is accepted
 
@@ -318,13 +317,13 @@ Execution steps:
        - id: {ID_PREFIX}.MR##
          risk:
            reference-id: {risk catalog id}
-           reference-id: {risk id}
+           entry-id: {risk id}
      accepted:
        - id: {ID_PREFIX}.AR##
          target-id: {optional mitigated risk id}
          risk:
            reference-id: {risk catalog id}
-           reference-id: {risk id}
+           entry-id: {risk id}
          scope:
            in:
              technologies:
@@ -359,19 +358,21 @@ Execution steps:
    ```yaml
    adherence:
      evaluation-methods:
-       - type: {Intent | Behavioral}
+       - id: {evaluation method id}
+         type: {Intent | Behavioral}
          mode: {Manual | Automated}
          description: {from user}
          executor:
            id: {from user}
            name: {from user}
-           type: {Person | Team | Organization}
+           type: {Human | Software | Software Assisted}
      assessment-plans:
        - id: {ID_PREFIX}.AP##
          requirement-id: {assessment requirement id}
          frequency: {from user}
          evaluation-methods:
-           - type: {method type}
+           - id: {evaluation method id}
+             type: {Intent | Behavioral}
              mode: {Manual | Automated}
              description: {from user}
          evidence-requirements: {from user}
@@ -382,7 +383,9 @@ Execution steps:
              accepted-values:
                - {value}
      enforcement-methods:
-       - type: {Remediate | Gate}
+       - id: {enforcement method id}
+         type: {Remediation | Gate}
+         mode: {Manual | Automated}
          description: {from user}
      non-compliance: {from user}
    ```
