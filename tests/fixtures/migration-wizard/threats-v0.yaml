@@ -1,0 +1,23 @@
+metadata:
+  id: ACME.PLAT.GW
+  type: ThreatCatalog
+  gemara-version: "0.20.0"
+  description: Threats to the gateway
+  version: 1.0.0
+  author:
+    id: acme-security
+    name: ACME Security
+    type: Human
+title: Gateway Security Threat Catalog
+capabilities:
+  - id: ACME.PLAT.GW.CAP01
+    title: Request routing
+    description: The gateway forwards client requests to backend services.
+threats:
+  - id: ACME.PLAT.GW.THR01
+    title: Unauthenticated access to a backend
+    description: An attacker reaches a backend service through a route that needs no login.
+    capabilities:
+      - reference-id: ACME.PLAT.GW
+        entries:
+          - reference-id: ACME.PLAT.GW.CAP01

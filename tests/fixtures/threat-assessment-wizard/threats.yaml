@@ -1,0 +1,40 @@
+metadata:
+  id: ACME.PLAT.GW
+  type: ThreatCatalog
+  gemara-version: "v1.6.0"
+  description: Threats to the gateway
+  version: 1.0.0
+  author:
+    id: acme-security
+    name: ACME Security
+    type: Software Assisted
+  mapping-references:
+    - id: ACME.PLAT.GW
+      title: Gateway Capability Catalog
+      version: "1.0.0"
+      description: Custom capabilities for Gateway
+    - id: MITRE-ATTACK
+      title: MITRE ATT&CK Enterprise
+      version: "16.1"
+      url: https://attack.mitre.org/techniques/enterprise/
+      description: MITRE ATT&CK knowledge base of adversary tactics and techniques
+title: Gateway Security Threat Catalog
+groups:
+  - id: exposure
+    title: Exposure
+    description: Threats from traffic the gateway accepts
+threats:
+  - id: ACME.PLAT.GW.THR01
+    title: Unauthenticated access to a backend
+    description: An attacker reaches a backend service through a route that needs no login.
+    group: exposure
+    capabilities:
+      - reference-id: ACME.PLAT.GW
+        entries:
+          - reference-id: ACME.PLAT.GW.CAP01
+            remarks: Routing exposes backends to clients
+    vectors:
+      - reference-id: MITRE-ATTACK
+        entries:
+          - reference-id: T1190
+            remarks: Exploit Public-Facing Application

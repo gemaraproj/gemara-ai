@@ -1,0 +1,29 @@
+metadata:
+  id: ACME.PLAT.GW
+  type: ControlCatalog
+  gemara-version: "0.20.0"
+  description: Controls for the gateway
+  version: 1.0.0
+  author:
+    id: acme-security
+    name: ACME Security
+    type: Human
+  applicability-categories:
+    - id: production
+      title: Production
+      description: Gateways that serve live traffic
+title: Gateway Security Control Catalog
+families:
+  - id: access
+    title: Access
+    description: Who can reach a backend
+controls:
+  - id: ACME.PLAT.GW.C01
+    family: access
+    title: Require login on every route
+    objective: Reduce the risk of unauthorized access to backend services through the gateway.
+    assessment-requirements:
+      - id: ACME.PLAT.GW.C01.TR01
+        text: When a request has no valid credentials, the gateway MUST reject it with status 401.
+        applicability:
+          - production

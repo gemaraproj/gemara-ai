@@ -53,3 +53,18 @@ lola mod info gemara-ai
 
 Both `gemara-mcp` and `gemara-mcp-advisory` should be listed under MCPs. Assistants without
 MCP support (Gemini CLI, Copilot) receive the skills and instructions only.
+
+## Testing the skills
+
+```bash
+python3 -m unittest discover tests
+```
+
+This checks that every MCP tool, resource and file the skills name exists, and runs the
+`cue vet` commands from the artifact authoring wizards on the files in `tests/fixtures`.
+It needs Python 3.11 or later, [cue](https://cuelang.org/docs/introduction/installation/)
+and Podman. To use Docker, set the server command:
+
+```bash
+GEMARA_MCP_COMMAND="docker run --rm -i <image from mcps.json> serve" python3 -m unittest discover tests
+```

@@ -1,0 +1,20 @@
+metadata:
+  id: ACME.PLAT.GW
+  type: CapabilityCatalog
+  gemara-version: "v1.6.0"
+  description: Capabilities for Gateway
+  version: 1.0.0
+  author:
+    id: acme-security
+    name: ACME Security
+    type: Software Assisted
+title: Gateway Capability Catalog
+groups:
+  - id: traffic
+    title: Traffic
+    description: Accepting and forwarding requests
+capabilities:
+  - id: ACME.PLAT.GW.CAP01
+    title: Request routing
+    description: The gateway forwards client requests to backend services.
+    group: traffic
